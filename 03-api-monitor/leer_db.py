@@ -11,3 +11,4 @@ for fila in datos:
     print(f"ID: {fila[0]} | Fecha: {fila[1]} | CPU: {fila[2]}")
 
 conexion.close()
+
