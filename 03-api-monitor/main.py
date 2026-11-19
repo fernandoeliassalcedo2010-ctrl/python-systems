@@ -2,6 +2,10 @@ from fastapi import FastAPI # abrir la caja de herramientas y de ello tarer al A
 import psutil
 import sqlite3
 import datetime
+import psycopg2
+import os
+
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://admin:password@db:5432/monitoreo")
 
 
 # Creamos la aplicación (el mesero)
@@ -72,20 +76,33 @@ def usuario_datos_ejemplo(nombre : str, edad : int):
     
 @app.get("/guardar_estado")
 def guardar_estado():
-    uso_cpu = psutil.cpu_percent(interval= 1)
-    fecha_actual = str(datetime.datetime.now())
-
-#ahoraq conectare con los datos que hice
-
-"""conexion = sqlite3.connect("historial.db")
-cursor = conexion.cursor()
-
-cursor.execute("INSERT INTO registros (fecha, cpu) VALUES (?, ?) ", (fecha_actual, uso_cpu))
-
-conexion.commit()
-conexion.close()
-
-return {"mensaje" : "Estado guardado exitosamente en la base de datos"}"""
+    uso_cpu = psutil.cpu_percent(interval=1)
+    
+    try:
+        # Conectar a la base de datos PostgreSQL usando la variable de entorno
+        conexion = psycopg2.connect(DATABASE_URL)
+        cursor = conexion.cursor()
+        
+        # Crear la tabla si no existe (Sintaxis de PostgreSQL)
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS registros (
+                id SERIAL PRIMARY KEY,
+                fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                cpu REAL
+            )
+        """)
+        
+        # Insertar el dato
+        cursor.execute("INSERT INTO registros (cpu) VALUES (%s)", (uso_cpu,))
+        
+        # Guardar y cerrar
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+        
+        return {"mensaje": "¡Estado guardado en PostgreSQL!"}
+    except Exception as e:
+        return {"error": str(e)}
 
 @app.get("/evaluar_servidor/{nombre}/{cpu}/{ram}")
 def evaluar_servidor(nombre : str, cpu : int , ram : int):
