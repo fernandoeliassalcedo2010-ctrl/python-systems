@@ -1,9 +1,14 @@
 from fastapi import FastAPI # abrir la caja de herramientas y de ello tarer al APIs
+from fastapi import HTTPException
+from POST import Mensaje, Product, Estudiantes, Usuario
+
+
 import psutil
 import sqlite3
 import datetime
 import psycopg2
 import os
+
 
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://admin:password@db:5432/monitoreo")
 
@@ -78,31 +83,21 @@ def usuario_datos_ejemplo(nombre : str, edad : int):
 def guardar_estado():
     uso_cpu = psutil.cpu_percent(interval=1)
     
+
     try:
-        # Conectar a la base de datos PostgreSQL usando la variable de entorno
         conexion = psycopg2.connect(DATABASE_URL)
-        cursor = conexion.cursor()
-        
-        # Crear la tabla si no existe (Sintaxis de PostgreSQL)
-        cursor.execute("""
-            CREATE TABLE IF NOT EXISTS registros (
-                id SERIAL PRIMARY KEY,
-                fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                cpu REAL
-            )
-        """)
-        
-        # Insertar el dato
-        cursor.execute("INSERT INTO registros (cpu) VALUES (%s)", (uso_cpu,))
-        
-        # Guardar y cerrar
+        cursor =conexion.cursor()
+
         conexion.commit()
         cursor.close()
         conexion.close()
-        
-        return {"mensaje": "¡Estado guardado en PostgreSQL!"}
+        return{"mensaje": "¡Estado guardado en PostgreSQL!"}
+    except psycopg2.OperationalError:
+
+        return{"error": "La base de datos está apagada. Por favor, enciéndela."}
+
     except Exception as e:
-        return {"error": str(e)}
+        return {"error": f"Ocurrió un error: {str(e)}"}
 
 @app.get("/evaluar_servidor/{nombre}/{cpu}/{ram}")
 def evaluar_servidor(nombre : str, cpu : int , ram : int):
@@ -146,3 +141,52 @@ def ver_historial():
 
     return {"Historial" : datos}
 
+@app.get("/regiistar_nombre/{nombre}/{password}")
+def registar_nombres(nombre : str, password: str):
+    if len(nombre) <3 and len(password) < 7:
+        return {"error": "El nombre es demasiado corto y tambien la contraseña"}
+    elif len(nombre) >=3 and len(password) < 7:
+        return {"aviso_1":"Nombre correcto , excepto la contraseña (falta digitos)"}
+    elif len(nombre) <3 and len(password) >= 7:
+        return {"aviso_2" : "Nombre incompleto (falta mas digitos), excepto la contraseña esta adecuado"}
+    else:
+        return {"mensaje": "nombre de usuario ascedido"}
+    
+
+@app.post("/enviar_mensaje")
+def recibir_mensaje(mensaje: Mensaje):
+    # FastAPI ya validó que 'texto' sea string y 'prioridad' un número
+    return {
+        "estado": "recibido",
+        "texto_guardado": mensaje.texto,
+        "nivel": mensaje.prioridad
+    }
+@app.post("/registrar_producto/")
+def escribir_producto(producto:Product):
+    if producto.precio <0:
+        return {"error"}
+    #cuando hay funciones ,jamas pongas else, ya que afecta a lo de abajo
+    return {
+    "estado": "recibido",
+    "producto": producto.nombre,
+    "Lo-que_cuesta": producto.precio
+    }
+
+@app.post("/registrar_estudiante")
+def inscribir_estudiante(estudiantes:Estudiantes):
+    return{"mensaje": f"Estudiante {estudiantes.nombre} de edad: {estudiantes.edad} registrado"}
+
+@app.post("/registro_completo")
+def escribir_usuario(usuario:Usuario):
+    try:
+        conexion = psycopg2.connect(DATABASE_URL)
+        cursor =conexion.cursor()
+
+        cursor.execute("INSERT INTO registros (cpu) VALUES (%s)", (len(usuario.nombre),))
+        conexion.commit()
+        cursor.close()
+        conexion.close()
+
+        return {"mensaje": f"usuario {usuario.nombre} de {usuario.edad} años registrados en PostgreSQL"}
+    except psycopg2.OperationalError:
+        return{"error": "Base de datos apagada . No se pudo resgistrar"}
