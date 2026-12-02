@@ -2,7 +2,7 @@ services:
   - type: web
     name: mi-api-python
     env: docker
-    dcokerfilepath: ./03-api-monitor/Dockerfile
+    dcokerfilePath: ./03-api-monitor/Dockerfile
     envVars:
       - key: DATABASE_URL
         fromDatabase:
