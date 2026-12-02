@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mi-api-python
+    env: docker
+    dcokerfilepath: ./03-api-monitor/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mi-base-datos
+          property: connectionString
+
+databases:
+  - name: mi-base-datos
+    databaseName: monitoreo
+    user: admin
