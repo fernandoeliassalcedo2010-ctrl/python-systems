@@ -1,7 +1,10 @@
 from fastapi import FastAPI # abrir la caja de herramientas y de ello tarer al APIs
 from fastapi import HTTPException
 from POST import Mensaje, Product, Estudiantes, Usuario
-
+from auth import crear_token, verificar_password, hashear_password
+from fastapi.security import OAuth2PasswordBearer
+from fastapi import Depends, HTTPException, status
+from jose import JWTError, jwt
 
 import psutil
 import sqlite3
@@ -190,3 +193,23 @@ def escribir_usuario(usuario:Usuario):
         return {"mensaje": f"usuario {usuario.nombre} de {usuario.edad} años registrados en PostgreSQL"}
     except psycopg2.OperationalError:
         return{"error": "Base de datos apagada . No se pudo resgistrar"}
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
+
+@app.post("/login")
+def login(nombre:str , password:str):
+    if password != "12345678ñ":
+        raise HTTPException(status_code=401, detail="Credenciales incorrectas")
+    token = crear_token({"sub": nombre})
+    return {"access_token": token, "token_type": "bearer"}
+@app.get("/perfil")
+def perfil(token : str = Depends(oauth2_scheme)):
+    try:
+        payload = jwt.decode(token, "ññ13254**", algorithms=["HS256"])
+        usuario = payload.get("sub")
+        if usuario is None:
+            raise HTTPException(status_code=401, detail="Token inválido")
+        return{"mensaje": f"Bienvenido, {usuario}.Esta es su informacion privada"}
+    except JWTError:
+        raise HTTPException(status_code=401, detail="Token inválido o expirado")
+
