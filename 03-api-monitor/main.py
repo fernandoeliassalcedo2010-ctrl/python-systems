@@ -1,5 +1,6 @@
 from fastapi import FastAPI # abrir la caja de herramientas y de ello tarer al APIs
 from fastapi import HTTPException
+from fastapi import Form
 from POST import Mensaje, Product, Estudiantes, Usuario
 from auth import crear_token, verificar_password, hashear_password
 from fastapi.security import OAuth2PasswordBearer
@@ -197,10 +198,10 @@ def escribir_usuario(usuario:Usuario):
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
 @app.post("/login")
-def login(nombre:str , password:str):
+def login(username: str = Form(...), password: str = Form(...)):
     if password != "12345678":
         raise HTTPException(status_code=401, detail="Credenciales incorrectas")
-    token = crear_token({"sub": nombre})
+    token = crear_token({"sub": username})
     return {"access_token": token, "token_type": "bearer"}
 @app.get("/perfil")
 def perfil(token : str = Depends(oauth2_scheme)):
