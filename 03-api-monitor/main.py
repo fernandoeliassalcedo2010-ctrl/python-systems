@@ -198,7 +198,7 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
 @app.post("/login")
 def login(nombre:str , password:str):
-    if password != "mi_clave_super_secreta_123":
+    if password != "12345678":
         raise HTTPException(status_code=401, detail="Credenciales incorrectas")
     token = crear_token({"sub": nombre})
     return {"access_token": token, "token_type": "bearer"}
