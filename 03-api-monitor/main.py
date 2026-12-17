@@ -198,14 +198,14 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
 @app.post("/login")
 def login(nombre:str , password:str):
-    if password != "12345678ñ":
+    if password != "mi_clave_super_secreta_123":
         raise HTTPException(status_code=401, detail="Credenciales incorrectas")
     token = crear_token({"sub": nombre})
     return {"access_token": token, "token_type": "bearer"}
 @app.get("/perfil")
 def perfil(token : str = Depends(oauth2_scheme)):
     try:
-        payload = jwt.decode(token, "ññ13254**", algorithms=["HS256"])
+        payload = jwt.decode(token, "mi_clave_super_secreta_123", algorithms=["HS256"])
         usuario = payload.get("sub")
         if usuario is None:
             raise HTTPException(status_code=401, detail="Token inválido")
