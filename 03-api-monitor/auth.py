@@ -5,7 +5,7 @@ from passlib.context import CryptContext
 # Clave secreta (en producción esto va en una variable de entorno)
 SECRET_KEY = "mi_clave_super_secreta_123"
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60
+ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
