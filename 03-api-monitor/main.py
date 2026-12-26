@@ -1,6 +1,5 @@
 from fastapi import FastAPI # abrir la caja de herramientas y de ello tarer al APIs
 from fastapi import HTTPException
-
 from fastapi import Form
 from POST import Mensaje, Product, Estudiantes, Usuario
 from auth import crear_token, verificar_password, hashear_password
@@ -207,7 +206,7 @@ def login(username: str = Form(...), password: str = Form(...)):
 @app.get("/perfil")
 def perfil(token : str = Depends(oauth2_scheme)):
     try:
-        payload = jwt.decode(token, "mi_clave_super_secreta_123", algorithms=["HS256"])
+        payload = jwt.decode(token, "12345678", algorithms=["HS256"])
         usuario = payload.get("sub")
         if usuario is None:
             raise HTTPException(status_code=401, detail="Token inválido")

@@ -3,7 +3,7 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 # Clave secreta (en producción esto va en una variable de entorno)
-SECRET_KEY = "mi_clave_super_secreta_123"
+SECRET_KEY = "12345678"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
