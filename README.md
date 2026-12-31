@@ -1,23 +1,23 @@
 #  Python Systems Projects
 
-<>Backend projects focused on Systems Engineering, built with Python, FastAPI, PostgreSQL, Docker, and CI/CD.
+Backend projects focused on Systems Engineering, built with Python, FastAPI, PostgreSQL, Docker, and CI/CD.
 
 ##  Live API
 
-<>The API is deployed on Railway and publicly accessible:
+The API is deployed on Railway and publicly accessible:
 
  **[https://mi-api-python-production-ad5fef97.up.railway.app/docs](https://mi-api-python-production-ad5fef97.up.railway.app/docs)**
 
 ##  Projects
 
 ### 1. Log Parser (`01-log-parser`)
-<> Reads a `.log` file and generates a JSON report with error counts.
+ Reads a `.log` file and generates a JSON report with error counts.
 
 ### 2. OOP Servers (`02-oop-servers`)
-<> Uses Object-Oriented Programming to create, start, and stop servers, saving them to JSON.
+ Uses Object-Oriented Programming to create, start, and stop servers, saving them to JSON.
 
 ### 3. Monitoring API (`03-api-monitor`)
-<> A REST API built with FastAPI that monitors system resources (CPU, RAM, Disk), stores data in PostgreSQL, and protects endpoints with JWT authentication.
+ A REST API built with FastAPI that monitors system resources (CPU, RAM, Disk), stores data in PostgreSQL, and protects endpoints with JWT authentication.
 
 **Features:**
 - `GET /status` — Returns CPU, RAM, and Disk usage.
