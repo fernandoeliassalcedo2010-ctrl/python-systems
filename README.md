@@ -1,5 +1,7 @@
 #  Python Systems Projects
 
+![CI/CD](https://github.com/fernandoeliassalcedo2010-ctrl/python-systems/actions/workflows/ci.yml/badge.svg)
+
 Backend projects focused on Systems Engineering, built with Python, FastAPI, PostgreSQL, Docker, and CI/CD.
 
 ##  Live API
