@@ -54,3 +54,19 @@ The API is deployed on Railway and publicly accessible:
     source env/bin/activate
  ##(either of the two options)
 
+##  Screenshots
+
+1. **GitHub Repository**
+   ![Repo](docs/01-repo.png)
+
+2. **CI/CD Pipeline**
+   ![CI/CD](docs/02-ci-cd.png)
+
+3. **PostgreSQL Integration**
+   ![PostgreSQL](docs/03-postgres.png)
+
+4. **Swagger UI (Live API)**
+   ![Swagger](docs/04-swagger.png)
+
+5. **Automated Tests (Pytest)**
+   ![Pytest](docs/05-pytest.png)
